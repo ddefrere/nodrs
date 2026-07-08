@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nodrs"
+version = "0.1.0"
+description = "Python port of the LBTI nodrs nulling data reduction pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "nodrs contributors" }]
+dependencies = [
+    "astropy>=5.2",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "h5py>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.1",
+]
+speed = [
+    "numba>=0.58",
+    "bottleneck>=1.3",
+]
+
+[project.scripts]
+nodrs = "nodrs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["python"]
+include = ["nodrs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+pythonpath = ["python"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
